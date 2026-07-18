@@ -1,0 +1,17 @@
+{
+  "format": 3,
+  "files": {
+    "example-skill/SKILL.md": [
+      {
+        "context": "e67fd2fd7906",
+        "token": "mcp__docsearch__query"
+      }
+    ],
+    "another-skill/SKILL.md": [
+      {
+        "context": "a28e39d3d27f",
+        "token": "mcp__example-mem__search"
+      }
+    ]
+  }
+}

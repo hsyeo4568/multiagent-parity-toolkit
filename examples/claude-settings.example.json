@@ -1,0 +1,26 @@
+{
+  "//": "Example Claude Code settings.json snippet registering both hooks. Use absolute python + script paths on your machine (Windows: replace $HOME with e.g. C:/Users/someuser and python with your interpreter's full path — bare interpreters can silently fail in hooks).",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$HOME/multiagent-parity-toolkit/hooks/index-write-guard.py\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$HOME/multiagent-parity-toolkit/hooks/completion-claim-gate.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

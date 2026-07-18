@@ -1,0 +1,43 @@
+{
+  "version": 2,
+  "description": "Example MCP manifest — single source of truth for MCP servers across a multi-client substrate (Claude Code / OpenCode / Codex). Per-client command overrides model legitimate divergence (signed venvs, HOME overrides, local headless installs). All server names, paths, and values here are fictional.",
+  "client_paradigms": {
+    "claude-code": "Direct mcpServers in ~/.claude.json (or a project-local .claude.json).",
+    "opencode": "Direct mcp section in ~/.config/opencode/opencode.json (command array, 'environment' key).",
+    "codex": "[mcp_servers.*] tables in ~/.codex/config.toml (nested [.env] table)."
+  },
+  "servers": {
+    "docsearch": {
+      "command": "npx.cmd",
+      "args": ["-y", "example-docsearch-mcp"],
+      "env": {},
+      "clients": ["claude-code", "opencode", "codex"],
+      "overrides": {
+        "opencode": {
+          "command": "node",
+          "args": ["C:/Users/someuser/.config/opencode/node_modules/example-docsearch-mcp/dist/index.js", "--headless"]
+        }
+      },
+      "purpose": "Fictional document search server. opencode uses a local headless install (per-client override)."
+    },
+    "webfetch": {
+      "command": "node",
+      "args": ["C:/Users/someuser/tools/webfetch-mcp/server.mjs"],
+      "env": {
+        "WEBFETCH_CACHE_DIR": "C:/Users/someuser/.cache/webfetch",
+        "EXAMPLE_API_KEY": "from your secret store (EXAMPLE_API_KEY)"
+      },
+      "secret_env_keys": ["EXAMPLE_API_KEY"],
+      "clients": ["claude-code", "opencode"],
+      "purpose": "Fictional web fetching server. The secret key holds a human-readable placeholder in the manifest — the audit checks presence only and never echoes values; emitted fragments strip secret keys entirely."
+    }
+  },
+  "plugin_delivered_servers": {
+    "example-mem": {
+      "package": "example-org/example-mem",
+      "delivery": "plugin .mcp.json",
+      "clients": ["claude-code", "opencode"],
+      "purpose": "Fictional plugin-delivered memory server — registered by a plugin, so the audit never counts it as 'extra'."
+    }
+  }
+}

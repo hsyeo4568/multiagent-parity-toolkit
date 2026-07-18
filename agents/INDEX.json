@@ -1,0 +1,66 @@
+{
+  "version": "1.2.0",
+  "generated": "2026-07-18T10:17:29+09:00",
+  "source": "agents/*.md",
+  "builder": "tools/parity/build_agents_index.py",
+  "total": 2,
+  "agents": {
+    "example-planner": {
+      "summary": "Plans multi-step implementation work before any code is written.",
+      "description": "Plans multi-step implementation work before any code is written. Use when a task spans multiple files or needs architectural decisions.",
+      "triggers": [
+        "a task spans multiple files or needs architectural decisions"
+      ],
+      "keywords": [
+        "architectural",
+        "before",
+        "code",
+        "decisions",
+        "files",
+        "implementation",
+        "multi-step",
+        "multiple",
+        "needs",
+        "plans"
+      ],
+      "phase": "explicit",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "model": "inherit",
+      "usage_last_200": 0
+    },
+    "example-reviewer": {
+      "summary": "Reviews code changes for correctness, security, and maintainability.",
+      "description": "Reviews code changes for correctness, security, and maintainability. Use PROACTIVELY immediately after writing or modifying code.",
+      "triggers": [
+        "writing or modifying code"
+      ],
+      "keywords": [
+        "code",
+        "after",
+        "changes",
+        "correctness",
+        "immediately",
+        "maintainability",
+        "modifying",
+        "proactively",
+        "reviews",
+        "security"
+      ],
+      "phase": "post-edit",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "model": "sonnet",
+      "usage_last_200": 0
+    }
+  },
+  "plugin_source": "plugins/cache/<marketplace>/<plugin>/*/agents/*.md (enabled only)",
+  "plugin_total": 0,
+  "plugin_agents": {}
+}
